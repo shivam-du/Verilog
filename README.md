@@ -22,10 +22,20 @@ The bench applies two input patterns and sweeps all eight select values. To see 
 | [4-to-1 mux](mux4to1.v) | [mux4to1_tb](mux4to1_tb.v) | Three [2-to-1 cells](mux2to1.v) select one input |
 | [8-to-1 mux](mux8to1.v) | [mux8to1_tb](mux8to1_tb.v) | Seven cells form three selection stages |
 
-## Source selection
+## Compilation and self-checks
 
-- Use [mux2to1.v](mux2to1.v) for both hierarchical designs. [mux.v](mux.v) defines a gate-level variant with the same module name and a different interface. Compile it separately.
-- Exclude `2to1mux.v` and `logicgates.v` from builds until their syntax errors are corrected. The AND gate and logic gate testbenches are empty templates.
-- The supplied benches generate stimulus for manual inspection. Check the XDC pin assignments against your board before implementation.
+Compile the complete source set, then select one simulation top at a time. Each test below checks all four input pairs and stops on a mismatch.
+
+```sh
+iverilog -g2012 -Wall -tnull *.v
+iverilog -g2012 -s andgate_tb -o and.vvp *.v
+vvp and.vvp
+iverilog -g2012 -s tb_logicgates -o gates.vvp *.v
+vvp gates.vvp
+```
+
+The hierarchical multiplexers use [mux2to1](mux2to1.v). The scalar alternatives are [mux2to1_gate](mux.v) and [mux2to1_scalar](2to1mux.v). Use named ports when switching between their interfaces.
+
+For board projects, use [andconstraint](andconstraint.v) with [andgate.v](andgate.v) and the AND constraints, or mux2to1_gate with the mux constraints. Check the pin assignments against your board.
 
 [Shivam Chaurasiya](https://github.com/shivam-du)
