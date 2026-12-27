@@ -20,7 +20,7 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 
-module mux2to1(out,IN2,sel,IN1);
+module mux2to1_gate(out,IN2,sel,IN1);
 input IN2,sel,IN1;
 output out;
 wire w1,w2,w3;
